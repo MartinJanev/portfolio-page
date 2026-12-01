@@ -64,4 +64,17 @@ export const experience: ExperienceItem[] = [
     tags: ["Python", "TypeScript", "Next.js"],
     achievements: [],
   },
+  {
+    title: "Laboratory Teaching Assistant",
+    org: "FCSE Skopje",
+    kind: "work",
+    start: "2026-10",
+    end: "present",
+    location: "Skopje, Macedonia",
+    description:
+      "Assisting students in laboratory sessions for the 'Computer Networks and Security' course, providing guidance and support to enhance their understanding of networking concepts and security practices.",
+    bullets: [],
+    tags: ["Teaching", "Networking", "Security"],
+    achievements: [],
+  },
 ];

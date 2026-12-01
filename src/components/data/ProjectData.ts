@@ -42,12 +42,12 @@ export const projects: ProjectItem[] = [
     techs: ["OpenCV", "Python", "PyTorch", "Pandas", "NumPy", "Matplotlib"],
     link: "https://github.com/MartinJanev/MoodLens",
   },
-  {
-    title: "EventifyNow",
-    subtitle: "Web App",
-    description:
-      "Event management system built with Angular & Firebase—create, RSVP, and manage events through a clean, responsive UI.",
-    techs: ["Angular", "TypeScript", "Firebase", "CKEditor"],
-    link: "https://github.com/MartinJanev/event-management-system",
-  },
+  // {
+  //   title: "EventifyNow",
+  //   subtitle: "Web App",
+  //   description:
+  //     "Event management system built with Angular & Firebase—create, RSVP, and manage events through a clean, responsive UI.",
+  //   techs: ["Angular", "TypeScript", "Firebase", "CKEditor"],
+  //   link: "https://github.com/MartinJanev/event-management-system",
+  // },
 ];

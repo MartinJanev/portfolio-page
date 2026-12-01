@@ -52,6 +52,8 @@ export interface ResearchItem {
   year?: string;
   venue?: string;
   status?: string;
+  proceedings?: string;
+  proceedingsLink?: string | null;
 }
 
 export type Category = {

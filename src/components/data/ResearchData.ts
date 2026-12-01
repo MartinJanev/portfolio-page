@@ -15,6 +15,10 @@ export const research: ResearchItem[] = [
     techs: ["Python", "PyTorch", "CUDA", "Scikit-learn", "Pandas", "NumPy"],
     link: "https://github.com/MartinJanev/MI-FS-Paper",
     status: "Student Paper",
+    proceedings:
+      "23rd International Conference on Informatics and Information Technologies (CIIT)",
+    proceedingsLink:
+      "https://ciit.finki.ukim.mk/proceedings/ciit-2026-proceedings.pdf",
   },
   {
     title: "Spiking Neural Networks for Formal Language Processing",
