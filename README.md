@@ -40,7 +40,7 @@ Section layout and UI live under `src/components/sections/`.
 
 ## Deployment
 
-The site is configured for GitHub Pages at `/portfolio-page` (see `vite.config.ts` `base`). Deploy with:
+The site is configured for GitHub Pages at `/portfolio-page` (see `vite.config.ts` `base`). Every push to `master` deploys automatically via GitHub Actions (`.github/workflows/deploy.yml`). To deploy manually:
 
 ```bash
 npm run deploy
