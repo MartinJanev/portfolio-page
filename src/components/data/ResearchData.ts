@@ -35,29 +35,27 @@ export const research: ResearchItem[] = [
     link: "https://github.com/MartinJanev/SNN",
     status: "Standard Paper",
   },
-  {
-    title:
-      "Bayesian Linear Regression with MCMC method in Parkinson's Telemonitoring",
-    subtitle: "Probabilistic Modeling with Markov Chain",
-    description:
-      "Applied Bayesian linear regression using Markov Chain Monte Carlo (MCMC) to analyze and predict telemonitoring data in Parkinson's disease. The project demonstrates uncertainty quantification and parameter inference for clinical time-series data.",
-    techs: ["Python", "MCMC", "Bayesian Statistics", "NumPyro"],
-    link: "https://github.com/MartinJanev/MC_Regression",
-  },
-  {
-    title:
-      "Parallel Fraud Detection with Large-Scale Financial Relationship Graphs",
-    subtitle: "Parallel Graph Processing",
-    description:
-      "This research explores the application of concurrent graph processing techniques to enhance fraud detection in large-scale financial relationship graphs. It proposes a novel approach leveraging distributed computing frameworks to efficiently analyze complex financial networks, identify suspicious patterns, and improve the accuracy of fraud detection algorithms.",
-    techs: [
-      "Graph Theory",
-      "Concurrent Computing",
-      "Python",
-      "NetworkX",
-      "Joblib",
-      "Numba",
-    ],
-    link: "https://github.com/MartinJanev/FraudDetection",
-  },
+  // Hidden until ready: uncomment to show.
+  // {
+  //   title: "MafiaLab: LLM Agents in Social Deduction Games",
+  //   subtitle: "Large Language Models",
+  //   description:
+  //     "An independent, open-source reimplementation of the Mini-Mafia benchmark from the paper Deceive, Detect, and Disclose. It measures how well large language models deceive, spot lies, and share information when they play against each other.",
+  //   techs: ["Python", "Ollama", "Pydantic"],
+  //   link: "https://github.com/MartinJanev/MafiaLab",
+  //   status: "Paper in progress",
+  // },
+  // {
+  //   title: "Internal Inference Steering",
+  //   subtitle: "Large Language Models",
+  //   description:
+  //     "Steering an LLM to answer in a precisely chosen natural language by intervening in the internal layers of its architecture, rather than through the prompt.",
+  //   techs: ["Python", "PyTorch"],
+  //   link: null,
+  //   status: "Upcoming paper",
+  // },
+  // Planned, not shown yet:
+  // - Paper from the MANU Machine Learning Researcher internship (3D vision-language models for medical imaging).
+  // - Research Methodologies course paper on AI hallucination detection
+  //   (drafts in ~/Documents/4 година/7 семестар/Методологија на инстражување).
 ];

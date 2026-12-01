@@ -3,116 +3,47 @@
 /* ---------- Color Profiles ---------- */
 :root[data-theme="dark"] {
   --bg-primary: #0a0a0a;
-  --bg-secondary: #1a1a1a;
-  --bg-tertiary: #2d2d2d;
   --text-primary: #f3f4f6;
   --text-secondary: #9ca3af;
   --text-muted: #6b7280;
   --accent-green: #22c55e;
-  --accent-purple: #a855f7;
   --border-color: rgba(255, 255, 255, 0.1);
   --card-bg: rgba(255, 255, 255, 0.05);
-  --card-hover: rgba(255, 255, 255, 0.1);
-  --gradient-from: rgba(34, 197, 94, 0.5);
-  --gradient-to: rgba(168, 85, 247, 0.5);
-  --shadow-color: rgba(0, 0, 0, 0.5);
-  --nav-bg-scrolled: rgba(26, 26, 26, 0.9);
-  --card-bg-solid: rgba(255, 255, 255, 0.05);
+  --card-bg-solid: rgba(255, 255, 255, 0.04);
   --card-border: rgba(255, 255, 255, 0.08);
-  --experience-text: #d1d5db;
-  --glow-green: rgba(34, 197, 94, 0.4);
-  --glow-purple: rgba(168, 85, 247, 0.4);
-  --tag-bg: rgba(255, 255, 255, 0.08);
-  --tag-text: var(--accent-green);
-  --tag-border: rgba(255, 255, 255, 0.12);
-  --kind-work: #22c55e;
-  --kind-education: #a855f7;
-  --kind-community: #f59e0b;
   --card-shadow: none;
+  --tag-bg: rgba(34, 197, 94, 0.1);
+  --tag-text: var(--accent-green);
+  --tag-border: rgba(34, 197, 94, 0.2);
 }
 
 :root[data-theme="light"] {
   --bg-primary: #e6e2db;
-  --bg-secondary: #dcd6cd;
-  --bg-tertiary: #c4bdb3;
   --text-primary: #1c1917;
   --text-secondary: #57534e;
   --text-muted: #78716c;
-  --accent-green: #16a34a;
-  --accent-purple: #9333ea;
+  --accent-green: #15803d;
   --border-color: rgba(60, 45, 30, 0.16);
   --card-bg: rgba(0, 0, 0, 0.05);
-  --card-hover: rgba(0, 0, 0, 0.1);
-  --gradient-from: rgba(22, 163, 74, 0.25);
-  --gradient-to: rgba(147, 51, 234, 0.25);
-  --shadow-color: rgba(0, 0, 0, 0.1);
-  --nav-bg-scrolled: rgba(220, 214, 205, 0.95);
   --card-bg-solid: #f3efe8;
   --card-border: rgba(90, 70, 50, 0.14);
-  --experience-text: #2a2a2a;
-  --glow-green: rgba(22, 163, 74, 0.3);
-  --glow-purple: rgba(147, 51, 234, 0.3);
+  --card-shadow:
+    0 1px 2px rgba(60, 45, 30, 0.08), 0 6px 18px -4px rgba(60, 45, 30, 0.14);
   --tag-bg: rgba(22, 163, 74, 0.12);
   --tag-text: #15803d;
   --tag-border: rgba(22, 163, 74, 0.28);
-  --kind-work: #15803d;
-  --kind-education: #7e22ce;
-  --kind-community: #b45309;
-  --card-shadow:
-    0 1px 2px rgba(60, 45, 30, 0.08), 0 6px 18px -4px rgba(60, 45, 30, 0.14);
 }
 
-/* Recolours a subtree to one experience kind: shared components read these
-   variables, so they follow without per-component colour props. Hover glows
-   and rings stay site-wide green/purple, except the softer amber on community. Work has no
-   class because the default palette is already green. */
-.accent-community {
-  --kind-accent: var(--kind-community);
-  /* Softer amber hover: roughly half the default glow, and the ring colour
-     (Tailwind's ring-green-400/40 reads this) at half strength too. */
-  --glow-green: color-mix(in srgb, var(--kind-community) 20%, transparent);
-  --glow-purple: color-mix(in srgb, var(--kind-community) 12%, transparent);
-  --color-green-400: color-mix(in srgb, var(--kind-community) 50%, transparent);
-}
-.accent-education {
-  --kind-accent: var(--kind-education);
-}
-.accent-community,
-.accent-education {
-  --accent-green: var(--kind-accent);
-  --accent-purple: var(--kind-accent);
-  --tag-text: var(--kind-accent);
-  --tag-bg: color-mix(in srgb, var(--kind-accent) 12%, transparent);
-  --tag-border: color-mix(in srgb, var(--kind-accent) 28%, transparent);
-}
-
-/* ---------- Base (global) ---------- */
 @layer base {
   html {
     scroll-behavior: smooth;
   }
 
-  /* Accessible focus ring */
   :focus-visible {
     outline: 2px dashed rgb(34 197 94 / 0.7);
     outline-offset: 2px;
   }
 
-  /* Respect reduced-motion */
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-      animation: none !important;
-      transition: none !important;
-    }
-  }
-
-  /* Your existing globals */
   html,
   body {
     margin: 0;
@@ -124,168 +55,17 @@
       background-color 0.3s ease,
       color 0.3s ease;
   }
-}
 
-/* ---------- Utilities (tiny classes & keyframes) ---------- */
-@layer utilities {
-  @keyframes gradient-flow {
-    0% {
-      background-position: 0% 50%;
-    }
-
-    100% {
-      background-position: 100% 50%;
-    }
-  }
-
-  .animate-gradient {
-    background-size: 200% 200%;
-    animation: gradient-flow 2s linear infinite alternate;
-  }
-
-  @keyframes pulse-ring {
-    0% {
-      box-shadow: 0 0 0 0 currentColor;
-      opacity: 0.6;
-    }
-
-    70% {
-      box-shadow: 0 0 0 10px currentColor;
-      opacity: 0;
-    }
-
-    100% {
-      box-shadow: 0 0 0 0 currentColor;
-      opacity: 0;
-    }
-  }
-
-  /* Marks a currently-active timeline entry. Killed by the reduced-motion rule above. */
-  .animate-pulse-ring::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 9999px;
-    animation: pulse-ring 2.4s ease-out infinite;
-  }
-}
-
-/* ---------- Components (multi-rule classes) ---------- */
-@layer components {
-  .reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition:
-      opacity 0.6s ease,
-      transform 0.6s ease;
-  }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /*
-   * Staggered reveal driven entirely by CSS: one IntersectionObserver toggles
-   * .visible on the container, and each direct child animates in on a delay.
-   * Nothing wraps or clones the children, so grid placement utilities such as
-   * md:col-span-2 keep working on the cards themselves.
-   */
-  .reveal-stagger > * {
-    opacity: 0;
-    transform: translateY(16px);
-    transition:
-      opacity 0.5s ease,
-      transform 0.5s ease;
-  }
-
-  .reveal-stagger.visible > * {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .reveal-stagger > *:nth-child(1) {
-    transition-delay: 0ms;
-  }
-  .reveal-stagger > *:nth-child(2) {
-    transition-delay: 70ms;
-  }
-  .reveal-stagger > *:nth-child(3) {
-    transition-delay: 140ms;
-  }
-  .reveal-stagger > *:nth-child(4) {
-    transition-delay: 210ms;
-  }
-  .reveal-stagger > *:nth-child(5) {
-    transition-delay: 280ms;
-  }
-  .reveal-stagger > *:nth-child(6) {
-    transition-delay: 350ms;
-  }
-  .reveal-stagger > *:nth-child(7) {
-    transition-delay: 420ms;
-  }
-  .reveal-stagger > *:nth-child(n + 8) {
-    transition-delay: 490ms;
-  }
-
-  /*
-   * Modal transition. `allow-discrete` on display and overlay is what lets the
-   * CLOSE animate: without it the dialog leaves the top layer immediately and
-   * only the opening transition is ever visible. @starting-style supplies the
-   * pre-open state. Browsers lacking either simply show it instantly, and the
-   * reduced-motion block above disables both directions.
-   */
-  .modal-dialog {
-    opacity: 0;
-    transform: translateY(12px) scale(0.98);
-    transition:
-      opacity 220ms ease,
-      transform 220ms ease,
-      overlay 220ms ease allow-discrete,
-      display 220ms ease allow-discrete;
-  }
-
-  .modal-dialog[open] {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-
-  @starting-style {
-    .modal-dialog[open] {
-      opacity: 0;
-      transform: translateY(12px) scale(0.98);
-    }
-  }
-
-  .modal-dialog::backdrop {
-    background-color: rgb(0 0 0 / 0);
-    backdrop-filter: blur(0px);
-    transition:
-      background-color 220ms ease,
-      backdrop-filter 220ms ease,
-      overlay 220ms ease allow-discrete,
-      display 220ms ease allow-discrete;
-  }
-
-  .modal-dialog[open]::backdrop {
-    background-color: rgb(0 0 0 / 0.6);
-    backdrop-filter: blur(4px);
-  }
-
-  @starting-style {
-    .modal-dialog[open]::backdrop {
-      background-color: rgb(0 0 0 / 0);
-      backdrop-filter: blur(0px);
-    }
-  }
-
-  /* Safety net: if the observer never runs, content must still be visible. */
   @media (prefers-reduced-motion: reduce) {
-    .reveal,
-    .reveal-stagger > * {
-      opacity: 1;
-      transform: none;
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
     }
   }
 }

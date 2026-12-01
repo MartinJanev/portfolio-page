@@ -17,6 +17,7 @@ export const projects: ProjectItem[] = [
       "A tool for converting PDF documents to Markdown format, with support for preserving formatting and structure.",
     techs: ["Python", "Ollama", "IBM Docling", "Markdown", "FastAPI"],
     link: "https://github.com/MartinJanev/doc-cleaner",
+    featured: true,
   },
   {
     title: "PyCheckers",
@@ -41,6 +42,43 @@ export const projects: ProjectItem[] = [
       "A Computer Vision project for Emotion Recognition in Pictures & Video. The job is to train a model to recognize happiness, sadness, anger, fear, or surprise in images and videos.",
     techs: ["OpenCV", "Python", "PyTorch", "Pandas", "NumPy", "Matplotlib"],
     link: "https://github.com/MartinJanev/MoodLens",
+    featured: true,
+  },
+  // Hidden until ready: uncomment to show.
+  // {
+  //   title: "Early Sepsis Prediction",
+  //   subtitle: "Data Engineering & ML",
+  //   description:
+  //     "An end-to-end ETL pipeline and PostgreSQL data warehouse over the PhysioNet/CinC 2019 ICU dataset (~40,000 patients): cleaning, a star schema, data-quality checks and a leakage-safe, ML-ready feature mart. Next step: interpretable models for early sepsis prediction.",
+  //   techs: ["Python", "Polars", "dbt", "PostgreSQL", "Docker"],
+  //   link: "https://github.com/borjannn/sepsis-prediction-data-pipeline",
+  //   featured: true,
+  //   status: "In progress",
+  // },
+  {
+    title:
+      "Bayesian Linear Regression with MCMC method in Parkinson's Telemonitoring",
+    subtitle: "Probabilistic Modeling with Markov Chain",
+    description:
+      "Applied Bayesian linear regression using Markov Chain Monte Carlo (MCMC) to analyze and predict telemonitoring data in Parkinson's disease. The project demonstrates uncertainty quantification and parameter inference for clinical time-series data.",
+    techs: ["Python", "MCMC", "Bayesian Statistics", "NumPyro"],
+    link: "https://github.com/MartinJanev/MC_Regression",
+  },
+  {
+    title:
+      "Parallel Fraud Detection with Large-Scale Financial Relationship Graphs",
+    subtitle: "Parallel Graph Processing",
+    description:
+      "This research explores the application of concurrent graph processing techniques to enhance fraud detection in large-scale financial relationship graphs. It proposes a novel approach leveraging distributed computing frameworks to efficiently analyze complex financial networks, identify suspicious patterns, and improve the accuracy of fraud detection algorithms.",
+    techs: [
+      "Graph Theory",
+      "Concurrent Computing",
+      "Python",
+      "NetworkX",
+      "Joblib",
+      "Numba",
+    ],
+    link: "https://github.com/MartinJanev/FraudDetection",
   },
   // {
   //   title: "EventifyNow",

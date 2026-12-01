@@ -6,5 +6,6 @@ export function fmtRange(start: string, end: string) {
       year: "numeric",
     });
   };
+  if (start === end) return fmt(start);
   return `${fmt(start)} — ${end === "present" ? "Present" : fmt(end)}`;
 }

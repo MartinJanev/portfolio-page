@@ -24,17 +24,19 @@ npm run dev
 | `npm run preview` | Preview production build |
 | `npm run lint` | ESLint |
 | `npm run format` | Prettier write |
-| `npm run deploy` | Build and publish to GitHub Pages |
+
+Pushing to `master` deploys to GitHub Pages via `.github/workflows/deploy.yml`.
 
 ## Updating content
 
 Edit the data files under `src/components/data/`:
 
-- `AboutData.ts` — highlights and skill categories
-- `ExperienceData.ts` — work, education, volunteering
-- `ResearchData.ts` — research entries
-- `ProjectData.ts` — featured projects
-- `ContactData.ts` — email and social links
+- `AboutData.ts` — bio and tech stack
+- `ExperienceData.ts` — work and education
+- `VolunteeringData.ts` — volunteering roles and one-off events
+- `ResearchData.ts` — papers (commented-out entries are hidden until ready)
+- `ProjectData.ts` — projects (`featured: true` shows a card, the rest go in a short list)
+- `ContactData.ts` — email, CV and social links
 
 Section layout and UI live under `src/components/sections/`.
 

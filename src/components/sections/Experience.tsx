@@ -1,56 +1,43 @@
-import React, { useMemo } from "react";
 import Section from "../Section";
-import SectionHeader from "../ui/SectionHeader";
-import TimelineList from "../TimelineList";
+import Row from "../ui/Row";
+import { TagList } from "../ui/Tag";
 import { experience } from "../data/ExperienceData";
-import { experienceKinds, kindOrder } from "../data/experienceKinds";
+import { fmtRange } from "../../utils/fmtRange";
+import { sortByRecency } from "../../utils/sortByRecency";
 
-export const Experience: React.FC = () => {
-  // Derived from the entries actually present, so the legend never advertises a
-  // category the timeline no longer holds.
-  const legend = useMemo(() => {
-    const present = new Set(experience.map((it) => it.kind));
-    return kindOrder.filter((kind) => present.has(kind));
-  }, []);
-
-  return (
-    <Section
-      id="experience"
-      header={
-        <SectionHeader
-          eyebrow="Experience"
-          title="Experience & Growth"
-          lede="Research, work and study experiences that have shaped my skills and perspective."
-          count={experience.length}
-        />
-      }
-    >
-      {legend.length > 1 && (
-        <div className="mb-8 flex flex-wrap gap-3">
-          {legend.map((kind) => (
-            <span
-              key={kind}
-              className="inline-flex items-center gap-2 text-xs"
+export const Experience = () => (
+  <Section id="experience" title="Experience">
+    <ol className="space-y-10">
+      {sortByRecency(experience).map((it) => (
+        <Row
+          key={`${it.title}-${it.start}`}
+          when={fmtRange(it.start, it.end)}
+          title={
+            <>
+              {it.title}
+              {it.org && (
+                <span
+                  className="font-normal"
+                  style={{ color: "var(--text-secondary)" }}
+                >
+                  {" "}
+                  · {it.org}
+                </span>
+              )}
+            </>
+          }
+        >
+          {it.description && (
+            <p
+              className="mt-2 text-sm leading-relaxed"
               style={{ color: "var(--text-secondary)" }}
             >
-              <span
-                aria-hidden="true"
-                className="h-2.5 w-2.5 rounded-full"
-                style={{ backgroundColor: experienceKinds[kind].color }}
-              />
-              {experienceKinds[kind].label}
-            </span>
-          ))}
-        </div>
-      )}
-
-      <div className="relative">
-        <TimelineList
-          items={experience}
-          defaultOpen="first-work"
-          idPrefix="experience"
-        />
-      </div>
-    </Section>
-  );
-};
+              {it.description}
+            </p>
+          )}
+          <TagList items={it.tags} />
+        </Row>
+      ))}
+    </ol>
+  </Section>
+);

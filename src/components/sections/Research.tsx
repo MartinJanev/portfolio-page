@@ -1,49 +1,68 @@
-import { useState } from "react";
 import Section from "../Section";
-import SectionHeader from "../ui/SectionHeader";
-import ResearchRow from "../ResearchRow";
-import ResearchDialog from "../ResearchDialog";
-import { RevealList } from "../ui/RevealList";
+import Card from "../ui/Card";
+import ExtLink from "../ui/ExtLink";
+import Tag, { TagList } from "../ui/Tag";
 import { research } from "../data/ResearchData";
 
-export const Research = () => {
-  // Index and open state are separate so the dialog keeps its content while
-  // the close transition plays, instead of blanking mid-fade.
-  const [active, setActive] = useState(0);
-  const [open, setOpen] = useState(false);
-
-  return (
-    <>
-      <Section
-        id="research"
-        header={
-          <SectionHeader
-            eyebrow="Research"
-            title="Research"
-            lede="Papers and studies I've worked on, mostly around machine learning, information theory, and neural architectures."
-            count={research.length}
-          />
-        }
-      >
-        <RevealList className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
-          {research.map((item, i) => (
-            <ResearchRow
-              key={item.title}
-              index={i + 1}
-              {...item}
-              onOpen={() => {
-                setActive(i);
-                setOpen(true);
-              }}
-            />
-          ))}
-        </RevealList>
-      </Section>
-      <ResearchDialog
-        item={research[active]}
-        open={open}
-        onClose={() => setOpen(false)}
-      />
-    </>
-  );
-};
+export const Research = () => (
+  <Section id="research" title="Research">
+    <ul className="space-y-5">
+      {research.map((r) => {
+        const meta = [r.subtitle, r.venue, r.year].filter(Boolean).join(" · ");
+        return (
+          <li key={r.title}>
+            <Card>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                {r.status && <Tag>{r.status}</Tag>}
+                {meta && (
+                  <span
+                    className="text-xs"
+                    style={{ color: "var(--text-muted)" }}
+                  >
+                    {meta}
+                  </span>
+                )}
+              </div>
+              <h3
+                className="mt-3 font-semibold leading-snug"
+                style={{ color: "var(--text-primary)" }}
+              >
+                {r.title}
+              </h3>
+              {r.proceedings && (
+                <p
+                  className="mt-1 text-sm"
+                  style={{ color: "var(--text-secondary)" }}
+                >
+                  Published in{" "}
+                  {r.proceedingsLink ? (
+                    <ExtLink href={r.proceedingsLink}>{r.proceedings}</ExtLink>
+                  ) : (
+                    r.proceedings
+                  )}
+                </p>
+              )}
+              <p
+                className="mt-3 text-sm leading-relaxed"
+                style={{ color: "var(--text-secondary)" }}
+              >
+                {r.description}
+              </p>
+              <TagList items={r.techs} />
+              <div className="mt-4 flex flex-wrap gap-5 text-sm">
+                {r.paperLink && <ExtLink href={r.paperLink}>Paper</ExtLink>}
+                {r.link ? (
+                  <ExtLink href={r.link}>Code</ExtLink>
+                ) : (
+                  <span style={{ color: "var(--text-muted)" }}>
+                    Code coming soon
+                  </span>
+                )}
+              </div>
+            </Card>
+          </li>
+        );
+      })}
+    </ul>
+  </Section>
+);

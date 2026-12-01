@@ -1,34 +1,19 @@
-import type { PropsWithChildren, ReactNode } from "react";
-
-interface Props extends PropsWithChildren {
-  id: string;
-  /** Legacy centered heading, still used by Contact. */
-  title?: ReactNode;
-  /** Richer heading block (see ui/SectionHeader); takes precedence over title. */
-  header?: ReactNode;
-  width?: "default" | "wide";
-}
+import type { PropsWithChildren } from "react";
 
 export default function Section({
   id,
   title,
-  header,
-  width = "default",
   children,
-}: Props) {
+}: PropsWithChildren<{ id: string; title: string }>) {
   return (
-    <section id={id} className="scroll-mt-28 py-24 flex justify-center">
-      <div
-        className={`w-full px-4 ${width === "wide" ? "max-w-6xl" : "max-w-5xl"}`}
+    <section id={id} className="scroll-mt-12 py-12 lg:py-16">
+      <h2
+        className="mb-8 text-sm font-semibold uppercase tracking-widest"
+        style={{ color: "var(--text-primary)" }}
       >
-        {header ??
-          (title && (
-            <h2 className="text-center text-5xl font-bold mb-10 bg-gradient-to-r from-green-500 to-purple-600 bg-clip-text text-transparent animate-gradient">
-              {title}
-            </h2>
-          ))}
-        {children}
-      </div>
+        {title}
+      </h2>
+      {children}
     </section>
   );
 }
